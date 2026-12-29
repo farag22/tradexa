@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مورد · TRADEXA</title>
+<meta name="description" content="Supplier profile, verification level and products.">
+<meta name="theme-color" content="#0B3A5B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230B3A5B'/%3E%3Cg fill='%23F7F3EA'%3E%3Crect x='150' y='150' width='212' height='212'/%3E%3Crect x='150' y='150' width='212' height='212' transform='rotate(45 256 256)'/%3E%3C/g%3E%3Crect x='199' y='199' width='114' height='114' transform='rotate(45 256 256)' fill='%2312857F'/%3E%3Ccircle cx='256' cy='256' r='15' fill='%23C79A3E'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body data-page="supplier">
+<div class="demo" data-en="Demo build · sample data — not a live service">نموذج تصميم · بيانات تجريبية — مش خدمة شغالة</div>
+<header class="site"><div class="wrap nav">
+  <a class="brand" href="index.html"><svg viewBox="0 0 512 512" aria-hidden="true"><g fill="currentColor"><rect x="128" y="128" width="256" height="256"/><rect x="128" y="128" width="256" height="256" transform="rotate(45 256 256)"/></g><rect x="185.4" y="185.4" width="141.2" height="141.2" transform="rotate(45 256 256)" fill="#12857F"/><rect x="222" y="222" width="68" height="68" fill="#F7F3EA"/><circle cx="256" cy="256" r="17" fill="#C79A3E"/></svg><b>TRADEXA</b></a>
+  <nav><a href="index.html" data-en="Home">الرئيسية</a><a href="products.html" data-en="Products">المنتجات</a><a href="suppliers.html" data-en="Suppliers">الموردون</a><a href="rfq.html" data-en="Request quote">اطلب عرض سعر</a><a href="about.html" data-en="About">من نحن</a><a href="contact.html" data-en="Contact">تواصل</a></nav>
+  <div class="tools"><button class="lang" id="langBtn" type="button">EN</button>
+    <button class="burger" id="burger" type="button" aria-label="Menu"><i></i><i></i><i></i></button></div>
+</div>
+<div class="mnav" id="mnav"><a href="index.html" data-en="Home">الرئيسية</a><a href="products.html" data-en="Products">المنتجات</a><a href="suppliers.html" data-en="Suppliers">الموردون</a><a href="rfq.html" data-en="Request quote">اطلب عرض سعر</a><a href="about.html" data-en="About">من نحن</a><a href="contact.html" data-en="Contact">تواصل</a></div>
+</header>
+<main>
+
+<section class="tight"><div class="wrap">
+  <div class="breadcrumb"><a href="index.html" data-en="Home">الرئيسية</a> /
+    <a href="suppliers.html" data-en="Suppliers">الموردون</a> / <span id="sname"></span></div>
+  <div class="card" style="padding:18px">
+    <div style="display:flex;gap:14px;align-items:center;flex-wrap:wrap">
+      <div class="avatar" id="savatar" style="width:64px;height:64px;border-radius:14px;background:#0B3A5B;color:#C79A3E;display:grid;place-items:center;font-size:26px;font-weight:800"></div>
+      <div style="flex:1;min-width:220px">
+        <h1 id="sname2" style="font-size:clamp(22px,3.4vw,32px);margin:0 0 4px" data-en="">&nbsp;</h1>
+        <div class="meta" style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
+          <span id="scity"></span> · <span class="badge" id="slevel"></span>
+        </div>
+      </div>
+      <a class="btn primary" href="rfq.html" data-en="Request a quote">اطلب عرض سعر</a>
+    </div>
+    <p id="sabout" style="margin:16px 0 0;max-width:75ch"></p>
+  </div>
+  <div class="stat" style="margin-top:14px">
+    <div><b id="ssince"></b><span data-en="year founded">سنة التأسيس</span></div>
+    <div><b id="smarkets"></b><span data-en="markets served">أسواق</span></div>
+    <div><b data-en="Free">مجانًا</b><span data-en="cost to contact">تكلفة التواصل</span></div>
+    <div><b>24h</b><span data-en="typical reply">الرد المعتاد</span></div>
+  </div>
+  <img id="simg" src="jacquard.jpg" alt="" style="width:100%;border-radius:14px;margin-top:14px;aspect-ratio:16/7;object-fit:cover;border:1px solid #E2DACA">
+</div></section>
+<section class="tight"><div class="wrap">
+  <div class="sec-head"><div><h2 data-en="Products from this supplier">منتجات المورد</h2></div></div>
+  <div class="grid g3" id="sproducts"></div>
+</div></section>
+<section class="tight"><div class="wrap">
+  <div class="band"><div><h2 data-en="Ask this supplier directly">كلّم المورد ده مباشرة</h2>
+    <p data-en="Your request goes to the supplier with your specification attached.">طلبك يوصل للمورد بمواصفتك مرفقة.</p></div>
+    <a class="btn brass" href="rfq.html" data-en="Request a quote">اطلب عرض سعر</a></div>
+</div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div class="fgrid">
+    <div>
+      <div class="brand"><svg viewBox="0 0 512 512" aria-hidden="true"><g fill="currentColor"><rect x="128" y="128" width="256" height="256"/><rect x="128" y="128" width="256" height="256" transform="rotate(45 256 256)"/></g><rect x="185.4" y="185.4" width="141.2" height="141.2" transform="rotate(45 256 256)" fill="#12857F"/><rect x="222" y="222" width="68" height="68" fill="#F7F3EA"/><circle cx="256" cy="256" r="17" fill="#C79A3E"/></svg><b>TRADEXA</b></div>
+      <p data-en="B2B marketplace connecting verified Egyptian suppliers with buyers in the Gulf, Africa and beyond.">
+        منصة B2B بتربط موردين مصريين متحققين بمشترين في الخليج وأفريقيا والعالم.</p>
+      <p class="note" style="color:#7F94A2" data-en="Design demo — not a live service. No payments, no accounts.">
+        نموذج تصميم — مش خدمة شغالة. مفيش دفع ومفيش حسابات.</p>
+    </div>
+    <div><h4 data-en="Platform">المنصة</h4><ul>
+      <li><a href="products.html" data-en="Products">المنتجات</a></li>
+      <li><a href="suppliers.html" data-en="Suppliers">الموردون</a></li>
+      <li><a href="rfq.html" data-en="Request a quote">اطلب عرض سعر</a></li>
+    </ul></div>
+    <div><h4 data-en="Company">الشركة</h4><ul>
+      <li><a href="about.html" data-en="About">من نحن</a></li>
+      <li><a href="contact.html" data-en="Contact">تواصل</a></li>
+      <li><a href="mailto:hello@tradexa.example">hello@tradexa.example</a></li>
+    </ul></div>
+  </div>
+  <div class="fbot"><span>© 2026 TRADEXA</span>
+    <span data-en="Trade you can verify · Cairo, Egypt">تجارة تقدر تتحقق منها · القاهرة، مصر</span></div>
+</div></footer>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body></html>
