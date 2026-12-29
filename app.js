@@ -96,7 +96,8 @@ function render(){
       <div class="meta">${s[L()].city} · <span class="badge ${lvlCls(s.level)} dot">${lvl(s.level)}</span></div></div></div>`;
     $('#rfqBtn').href='rfq.html?p='+p.id;
     const rn=$('#rfqName');if(rn)rn.textContent=p[L()].name;
-    $('#related').innerHTML=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id).slice(0,3).map(productCard).join('')||productCard(PRODUCTS[0]);
+    const _rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id), _fill=PRODUCTS.filter(x=>x.cat!==p.cat&&x.id!==p.id);
+    $('#related').innerHTML=[..._rel,..._fill].slice(0,3).map(productCard).join('')||productCard(PRODUCTS[0]);
     $$('#thumbs img').forEach(im=>im.addEventListener('click',()=>{
       $$('#thumbs img').forEach(x=>x.removeAttribute('aria-current'));
       im.setAttribute('aria-current','true');$('#pimg').src=im.src;
