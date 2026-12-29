@@ -287,6 +287,6 @@ figure>img{height:auto}
 @media(max-width:700px){.plist{grid-template-columns:1fr}}
 
 /* honeypot + error state */
-.hp{position:absolute!important;left:-9999px!important;width:1px;height:1px;opacity:0;pointer-events:none}
+.hp{position:absolute!important;width:1px;height:1px;margin:-1px;padding:0;border:0;opacity:0;overflow:hidden;clip-path:inset(50%);white-space:nowrap;pointer-events:none}
 .formmsg.err{background:#FDECEC;color:#9B2C2C;border:1px solid #F3C9C9;display:block}
 .legal-table th{width:46%}
