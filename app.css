@@ -246,3 +246,6 @@ footer h4{color:#fff;font-size:14px;margin-bottom:10px}
   header.site .burger{display:none}
   header.site .mnav{display:none!important}
 }
+
+/* intrinsic-size images scale by ratio; the width/height attributes must not pin a fixed height */
+figure>img{height:auto}
