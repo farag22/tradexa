@@ -50,12 +50,26 @@ function supplierCard(s){
     </div></article>`;
 }
 function bindForms(){
-  $$('form[data-demo]').forEach(f=>{
+  const WA='201115413154';
+  $$('form[data-wa]').forEach(f=>{
     f.addEventListener('submit',e=>{
       e.preventDefault();
+      const rows=[...f.querySelectorAll('input,select,textarea')].map(el=>{
+        const lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;
+        const name=(lab?lab.textContent:el.id||'').trim().replace(/\s+/g,' ');
+        let v = el.tagName==='SELECT' ? (el.selectedOptions[0]?el.selectedOptions[0].textContent:'') : el.value;
+        v=(v||'').trim();
+        return v?name+': '+v:null;
+      }).filter(Boolean);
+      const head = document.body.dataset.page==='rfq'
+        ? t('طلب عرض سعر — TRADEXA','Request for quote — TRADEXA')
+        : t('رسالة من موقع TRADEXA','Message from the TRADEXA site');
+      const text = head+'\n\n'+rows.join('\n');
+      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank');
       const m=f.querySelector('.formmsg');
-      if(m){m.textContent=t('النموذج ده تجريبي — مش بيتبعت لحد دلوقتي. البيانات مش بتتسجل ولا بتخرج من المتصفح.','This is a demo form. Nothing is sent, stored or leaves your browser.');m.className='formmsg ok show'}
-      f.reset();
+      if(m){m.textContent=t('جهّزنا رسالتك وفتحنا واتساب — ابعت هناك وهنرد عليك من مكتب التصدير. لو مفتحش، كلّمنا على 0111 541 3154.',
+                            'We prepared your message and opened WhatsApp. Send it there and the export desk replies. If it did not open, call 0111 541 3154.');
+        m.className='formmsg ok show'}
     });
   });
 }
