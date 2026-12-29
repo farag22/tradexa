@@ -22,31 +22,14 @@ function applyLang(){
 function lvl(n){return t(['مسجّل','موثّق مستنديًا','موثّق بزيارة'][n-1],['Registered','Documents verified','Site verified'][n-1])}
 function lvlCls(n){return n===3?'v3':n===2?'v2':'v1'}
 function catName(id){const c=CATS.find(x=>x.id===id);return c?c[L()]:''}
-function supName(id){const s=SUPPLIERS.find(x=>x.id===id);return s?s[L()].name:''}
 function productCard(p){
-  const s=SUPPLIERS.find(x=>x.id===p.sup);
   return `<article class="card">
     <div class="thumb"><img src="${p.img}" alt="${p[L()].name}" loading="lazy" width="900" height="675"></div>
     <div class="body">
       <span class="badge">${catName(p.cat)}</span>
       <h3><a class="stretch" href="product.html?id=${p.id}">${p[L()].name}</a></h3>
-      <div class="meta">${s[L()].name} · <span class="badge ${lvlCls(s.level)} dot">${lvl(s.level)}</span></div>
       <div class="foot"><span class="meta">${t('أقل كمية','MOQ')}: ${p.specs[3].v[L()]}</span>
         <a class="btn ghost" href="rfq.html?p=${p.id}">${t('اطلب عرض سعر','Request quote')}</a></div>
-    </div></article>`;
-}
-function supplierCard(s){
-  const n=PRODUCTS.filter(p=>p.sup===s.id).length;
-  return `<article class="card">
-    <div class="body" style="padding:16px">
-      <div class="supplier-row" style="margin:0 0 10px">
-        <div class="avatar">${s[L()].name.trim().charAt(0)}</div>
-        <div><h3 style="margin:0"><a class="stretch" href="supplier.html?id=${s.id}">${s[L()].name}</a></h3>
-        <div class="meta">${s[L()].city} · ${t('منذ','since')} ${s.since}</div></div>
-      </div>
-      <p class="meta" style="margin:0 0 8px">${s[L()].about}</p>
-      <div class="pill-row"><span class="badge ${lvlCls(s.level)} dot">${lvl(s.level)}</span>
-        <span class="badge">${n} ${t('منتج','products')}</span></div>
     </div></article>`;
 }
 function bindForms(){
@@ -77,7 +60,7 @@ function render(){
   const page=document.body.dataset.page;
   if(page==='home'){
     $('#featured').innerHTML=PRODUCTS.slice(0,6).map(productCard).join('');
-    $('#sups').innerHTML=SUPPLIERS.slice(0,3).map(supplierCard).join('');
+    const sc=$('#sups'); if(sc) sc.innerHTML=SUPPLIER_CATS.map(c=>`<div class="card" style="padding:18px"><h3 style="margin:0">${c[L()]}</h3><p class="note" style="margin:8px 0 0">${L()==='ar'?c.dar:c.den}</p></div>`).join('');
     $('#cats').innerHTML=CATS.map(c=>`<a class="chip" href="products.html?cat=${c.id}">${c[L()]}</a>`).join('');
   }
   if(page==='products'){
@@ -96,19 +79,14 @@ function render(){
   if(page==='product'){
     const id=new URLSearchParams(location.search).get('id')||'p1';
     const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
-    const s=SUPPLIERS.find(x=>x.id===p.sup);
     document.title=`${p[L()].name} · TRADEXA`;
     $('#pname').textContent=p[L()].name;
     $('#pcat').textContent=catName(p.cat);
     $('#pdesc').textContent=p[L()].desc;
     $('#pimg').src=''+p.img;
     $('#pimg').alt=p[L()].name;
-    const _ims=[...new Set([p.img,s.img])];
-    $('#thumbs').innerHTML=_ims.map((im,i)=>`<img src="${im}" alt="" ${i===0?'aria-current="true"':''} loading="lazy">`).join('');
+    const _th=$('#thumbs'); if(_th) _th.style.display='none';
     $('#specs').innerHTML=p.specs.map(r=>`<tr><th>${r.k[L()]}</th><td>${r.v[L()]}</td></tr>`).join('');
-    $('#sup').innerHTML=`<div class="supplier-row"><div class="avatar">${s[L()].name.trim().charAt(0)}</div>
-      <div style="flex:1"><a href="supplier.html?id=${s.id}" style="font-weight:700">${s[L()].name}</a>
-      <div class="meta">${s[L()].city} · <span class="badge ${lvlCls(s.level)} dot">${lvl(s.level)}</span></div></div></div>`;
     $('#rfqBtn').href='rfq.html?p='+p.id;
     const rn=$('#rfqName');if(rn)rn.textContent=p[L()].name;
     const _rel=PRODUCTS.filter(x=>x.cat===p.cat&&x.id!==p.id), _fill=PRODUCTS.filter(x=>x.cat!==p.cat&&x.id!==p.id);
@@ -127,23 +105,7 @@ function render(){
     }
   }
   if(page==='suppliers'){
-    $('#slist').innerHTML=SUPPLIERS.map(supplierCard).join('');
-  }
-  if(page==='supplier'){
-    const id=new URLSearchParams(location.search).get('id')||'s1';
-    const s=SUPPLIERS.find(x=>x.id===id)||SUPPLIERS[0];
-    document.title=`${s[L()].name} · TRADEXA`;
-    $('#sname').textContent=s[L()].name;
-    const n2=$('#sname2');if(n2)n2.textContent=s[L()].name;
-    $('#scity').textContent=s[L()].city;
-    $('#sabout').textContent=s[L()].about;
-    $('#savatar').textContent=s[L()].name.trim().charAt(0);
-    $('#slevel').className='badge '+lvlCls(s.level)+' dot';
-    $('#slevel').textContent=lvl(s.level);
-    $('#simg').src=''+s.img;
-    $('#ssince').textContent=s.since;
-    $('#smarkets').textContent=s.markets[L()].join(' · ');
-    $('#sproducts').innerHTML=PRODUCTS.filter(p=>p.sup===s.id).map(productCard).join('')||`<p class="note">${t('مفيش منتجات معروضة للمورد ده لسه.','No products listed for this supplier yet.')}</p>`;
+    const sl=$('#slist'); if(sl) sl.innerHTML=SUPPLIER_CATS.map(c=>`<div class="card" style="padding:20px"><h3 style="margin:0 0 6px">${c[L()]}</h3><p class="note" style="margin:0">${L()==='ar'?c.dar:c.den}</p></div>`).join('');
   }
 }
 function init(){
