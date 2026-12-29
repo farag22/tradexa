@@ -165,7 +165,8 @@ footer h4{color:#fff;font-size:14px;margin-bottom:10px}
 .breadcrumb a{color:var(--slate)}
 
 /* mobile tuning */
-@media(max-width:899px){.hero figure img{aspect-ratio:16/10}}
+@media(max-width:899px){.hero figure:not(.herofig) img{aspect-ratio:16/10}}
+@media(max-width:899px){.hero figure.herofig img{aspect-ratio:1/1}}
 @media(max-width:559px){
   .card .body{padding:11px 11px 12px;gap:5px}
   .card h3{font-size:14px;line-height:1.35}
@@ -206,7 +207,7 @@ footer h4{color:#fff;font-size:14px;margin-bottom:10px}
 .fgrid4{grid-template-columns:1.5fr 1fr 1fr 1.1fr}
 .fbrand .brand{color:#F7F3EA}
 .btn.small{padding:8px 14px;font-size:13px}
-.herofig img{width:100%;border-radius:18px;box-shadow:0 26px 60px rgba(3,20,32,.45)}
+.hero figure.herofig img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;border-radius:18px;box-shadow:0 26px 60px rgba(3,20,32,.45)}
 [id]{scroll-margin-top:96px}
 @media(max-width:860px){.cap{grid-template-columns:1fr 1fr}.markets{grid-template-columns:1fr}.logi{grid-template-columns:1fr}.fgrid4{grid-template-columns:1fr 1fr}.capimg img{height:110px}}
 @media(max-width:520px){.fgrid4{grid-template-columns:1fr}}
