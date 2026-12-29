@@ -10,6 +10,13 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="canonical" href="https://farag22.github.io/tradexa/contact.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRADEXA">
+<meta property="og:title" content="تواصل — TRADEXA">
+<meta property="og:description" content="كلّم مكتب التصدير: فورم، واتساب، أو بريد. القاهرة، مصر.">
+<meta property="og:url" content="https://farag22.github.io/tradexa/contact.html">
+<meta property="og:image" content="https://farag22.github.io/tradexa/hero-home.jpg">
 </head>
 <body data-page="contact">
 <div class="topbar"><div class="wrap tb">
@@ -30,14 +37,18 @@
   <div class="breadcrumb"><a href="index.html" data-en="Home">الرئيسية</a> / <span data-en="Contact">تواصل</span></div>
   <h1 data-en="Contact">تواصل</h1>
   <div class="pdp" style="margin-top:16px">
-    <form class="panel" data-wa>
+    <form class="panel" data-send>
+      <input type="hidden" name="access_key" value="80340883-f7c3-463d-a906-9bddcd4bb234">
+      <input type="hidden" name="from_name" value="TRADEXA website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
-        <div class="field"><label for="c-name" data-en="Your name">اسمك</label><input id="c-name" required autocomplete="name"></div>
-        <div class="field"><label for="c-email" data-en="Email">الإيميل</label><input id="c-email" type="email" required autocomplete="email"></div>
+        <div class="field"><label for="c-name" data-en="Your name">اسمك</label><input id="c-name" name="name" required autocomplete="name"></div>
+        <div class="field"><label for="c-email" data-en="Email">الإيميل</label><input id="c-email" name="email" type="email" required autocomplete="email"></div>
       </div>
-      <div class="field"><label for="c-msg" data-en="Message">الرسالة</label><textarea id="c-msg" required></textarea></div>
-      <button class="btn primary wide" type="submit" data-en="Send on WhatsApp">ابعتها على واتساب</button>
-      <div class="formmsg" role="status"></div>
+      <div class="field"><label for="c-msg" data-en="Message">الرسالة</label><textarea id="c-msg" name="message" required></textarea></div>
+      <button class="btn primary wide" type="submit" data-en="Send the message">ابعت الرسالة</button>
+      <button class="btn ghost wide" type="button" data-wa-btn style="margin-top:10px" data-en="Or send it on WhatsApp">أو ابعتها على واتساب</button>
+      <div class="formmsg" role="status" aria-live="polite"></div>
     </form>
     <div>
       <div class="card" style="padding:18px">
@@ -70,8 +81,8 @@
     </ul></div>
     <div><h4 data-en="Company">الشركة</h4><ul>
       <li><a href="about.html" data-en="About us">من نحن</a></li>
+      <li><a href="about.html#legal" data-en="Company data">بيانات الشركة</a></li>
       <li><a href="index.html#capacity" data-en="Production capacity">القدرات الإنتاجية</a></li>
-      <li><a href="index.html#export" data-en="Export markets">سوق التصدير</a></li>
       <li><a href="index.html#logistics" data-en="Logistics">اللوجستيك</a></li>
     </ul></div>
     <div><h4 data-en="Contact">تواصل</h4><ul>
@@ -80,6 +91,12 @@
       <li><span data-en="Cairo, Egypt">القاهرة، مصر</span></li>
       <li><span data-en="Sun–Thu · 9:00–17:00 EET">الأحد–الخميس · ٩:٠٠–١٧:٠٠</span></li>
     </ul></div>
+  </div>
+  <div class="legal">
+    <div><span data-en="Commercial registry">السجل التجاري</span><b data-en="Under establishment">تحت التأسيس</b></div>
+    <div><span data-en="Tax ID">الرقم الضريبي</span><b data-en="Under establishment">تحت التأسيس</b></div>
+    <div><span data-en="Registered address">العنوان المسجل</span><b data-en="Under establishment">تحت التأسيس</b></div>
+    <div><span data-en="WhatsApp">واتساب</span><b dir="ltr">+20 111 541 3154</b></div>
   </div>
   <div class="fbot"><span>© 2026 TRADEXA</span>
     <span data-en="Trade you can verify · Cairo, Egypt">تجارة تقدر تتحقق منها · القاهرة، مصر</span></div>

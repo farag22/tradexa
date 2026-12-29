@@ -3,13 +3,20 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>اطلب عرض سعر · TRADEXA</title>
-<meta name="description" content="Send one request for quote to verified suppliers.">
+<meta name="description" content="ابعت مواصفتك وكميتك وميناء الوصول، ويوصلك عرض مكتوب من موردين موثّقين.">
 <meta name="theme-color" content="#0B3A5B">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%230B3A5B'/%3E%3Cg transform='translate(60,60) scale(0.766)'%3E%3Cpath d='M80 162H300V134L400 190 300 246V218H80Z' fill='%23F7F3EA'/%3E%3Cpath d='M432 294H212V266L112 322 212 378V350H432Z' fill='%23C79A3E'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="app.css">
+<link rel="canonical" href="https://farag22.github.io/tradexa/rfq.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="TRADEXA">
+<meta property="og:title" content="اطلب عرض سعر — TRADEXA">
+<meta property="og:description" content="ابعت مواصفتك وكميتك وميناء الوصول، ويوصلك عرض مكتوب من موردين موثّقين.">
+<meta property="og:url" content="https://farag22.github.io/tradexa/rfq.html">
+<meta property="og:image" content="https://farag22.github.io/tradexa/hero-home.jpg">
 </head>
 <body data-page="rfq">
 <div class="topbar"><div class="wrap tb">
@@ -31,36 +38,42 @@
   <div class="pdp" style="grid-template-columns:1fr">
     <div>
       <h1 data-en="One request, several verified offers">طلب واحد، عروض من موردين موثّقين</h1>
-      <p class="note" style="max-width:70ch" data-en="Describe what you need. The request reaches verified suppliers in the sector, and their offers come back to you in writing.">
-        اوصف اللي محتاجه. الطلب يوصل للموردين الموثّقين في القطاع، وعروضهم ترجعلك مكتوبة.</p>
+      <p class="note" style="max-width:70ch" data-en="Describe what you need. The request reaches the export desk and the verified suppliers in the sector, and their offers come back to you in writing.">
+        اوصف اللي محتاجه. الطلب بيوصل مكتب التصدير والموردين الموثّقين في القطاع، وعروضهم ترجعلك مكتوبة.</p>
     </div>
   </div>
   <div class="pdp" style="margin-top:18px">
-    <form class="panel" data-wa>
+    <form class="panel" data-send>
+      <input type="hidden" name="access_key" value="80340883-f7c3-463d-a906-9bddcd4bb234">
+      <input type="hidden" name="from_name" value="TRADEXA website">
+      <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
       <div class="two">
         <div class="field"><label for="f-company" data-en="Company">الشركة</label>
-          <input id="f-company" required autocomplete="organization" placeholder="اسم الشركة"></div>
+          <input id="f-company" name="company" required autocomplete="organization" placeholder="اسم الشركة"></div>
         <div class="field"><label for="f-name" data-en="Your name">اسمك</label>
-          <input id="f-name" required autocomplete="name" placeholder="الاسم"></div>
+          <input id="f-name" name="name" required autocomplete="name" placeholder="الاسم"></div>
       </div>
       <div class="two">
         <div class="field"><label for="f-email" data-en="Email">الإيميل</label>
-          <input id="f-email" type="email" required autocomplete="email" placeholder="name@company.com"></div>
+          <input id="f-email" name="email" type="email" required autocomplete="email" placeholder="name@company.com"></div>
         <div class="field"><label for="f-country" data-en="Country">البلد</label>
-          <input id="f-country" required autocomplete="country-name" placeholder="السعودية، الإمارات، نيجيريا..."></div>
+          <input id="f-country" name="country" required autocomplete="country-name" placeholder="السعودية، الإمارات، نيجيريا..."></div>
       </div>
       <div class="two">
+        <div class="field"><label for="f-phone" data-en="Phone / WhatsApp (optional)">تليفون / واتساب (اختياري)</label>
+          <input id="f-phone" name="phone" type="tel" autocomplete="tel" dir="ltr" placeholder="+966 5x xxx xxxx"></div>
         <div class="field"><label for="f-product" data-en="Product">المنتج</label>
-          <select id="f-product"></select></div>
-        <div class="field"><label for="f-qty" data-en="Quantity">الكمية</label>
-          <input id="f-qty" required placeholder="مثال: 500 طقم"></div>
+          <select id="f-product" name="product"></select></div>
       </div>
+      <div class="field"><label for="f-qty" data-en="Quantity">الكمية</label>
+        <input id="f-qty" name="qty" required placeholder="مثال: 500 طقم"></div>
       <div class="field"><label for="f-notes" data-en="Specification and notes">المواصفة والملاحظات</label>
-        <textarea id="f-notes" placeholder="المقاسات، الوزن، الألوان، ميعاد التسليم، ميناء الوصول..."></textarea></div>
-      <button class="btn primary wide" type="submit" data-en="Prepare the request on WhatsApp">جهّز الطلب على واتساب</button>
-      <p class="note" style="margin:12px 0 0" data-en="The button opens WhatsApp with your specification written out. You send it, and we reply from the export desk.">
-        الزرار بيفتح واتساب والمواصفة مكتوبة جاهزة. تبعتها، ونرد عليك من مكتب التصدير.</p>
-      <div class="formmsg" role="status"></div>
+        <textarea id="f-notes" name="notes" placeholder="المقاسات، الوزن، الألوان، ميعاد التسليم، ميناء الوصول..."></textarea></div>
+      <button class="btn primary wide" type="submit" data-en="Send the request">ابعت الطلب</button>
+      <button class="btn ghost wide" type="button" data-wa-btn style="margin-top:10px" data-en="Or send it on WhatsApp">أو ابعتها على واتساب</button>
+      <p class="note" style="margin:12px 0 0" data-en="The request goes to the export desk's email and is answered within 24 hours. The WhatsApp button opens the same text ready to send.">
+        الطلب بيروح على إيميل مكتب التصدير وبيترد عليه في 24 ساعة. زرار واتساب بيفتح نفس الكلام جاهز للإرسال.</p>
+      <div class="formmsg" role="status" aria-live="polite"></div>
     </form>
     <div>
       <div class="steps">
@@ -91,8 +104,8 @@
     </ul></div>
     <div><h4 data-en="Company">الشركة</h4><ul>
       <li><a href="about.html" data-en="About us">من نحن</a></li>
+      <li><a href="about.html#legal" data-en="Company data">بيانات الشركة</a></li>
       <li><a href="index.html#capacity" data-en="Production capacity">القدرات الإنتاجية</a></li>
-      <li><a href="index.html#export" data-en="Export markets">سوق التصدير</a></li>
       <li><a href="index.html#logistics" data-en="Logistics">اللوجستيك</a></li>
     </ul></div>
     <div><h4 data-en="Contact">تواصل</h4><ul>
@@ -101,6 +114,12 @@
       <li><span data-en="Cairo, Egypt">القاهرة، مصر</span></li>
       <li><span data-en="Sun–Thu · 9:00–17:00 EET">الأحد–الخميس · ٩:٠٠–١٧:٠٠</span></li>
     </ul></div>
+  </div>
+  <div class="legal">
+    <div><span data-en="Commercial registry">السجل التجاري</span><b data-en="Under establishment">تحت التأسيس</b></div>
+    <div><span data-en="Tax ID">الرقم الضريبي</span><b data-en="Under establishment">تحت التأسيس</b></div>
+    <div><span data-en="Registered address">العنوان المسجل</span><b data-en="Under establishment">تحت التأسيس</b></div>
+    <div><span data-en="WhatsApp">واتساب</span><b dir="ltr">+20 111 541 3154</b></div>
   </div>
   <div class="fbot"><span>© 2026 TRADEXA</span>
     <span data-en="Trade you can verify · Cairo, Egypt">تجارة تقدر تتحقق منها · القاهرة، مصر</span></div>

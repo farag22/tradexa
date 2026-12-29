@@ -27,32 +27,66 @@ function productCard(p){
     <div class="thumb"><img src="${p.img}" alt="${p[L()].name}" loading="lazy" width="900" height="675"></div>
     <div class="body">
       <span class="badge">${catName(p.cat)}</span>
-      <h3><a class="stretch" href="product.html?id=${p.id}">${p[L()].name}</a></h3>
+      <h3><a class="stretch" href="p/${p.slug}.html">${p[L()].name}</a></h3>
       <div class="foot"><span class="meta">${t('أقل كمية','MOQ')}: ${p.specs[3].v[L()]}</span>
         <a class="btn ghost" href="rfq.html?p=${p.id}">${t('اطلب عرض سعر','Request quote')}</a></div>
     </div></article>`;
 }
+const WA_NUM='201115413154';
+const W3F='https://api.web3forms.com/submit';
+const W3KEY='80340883-f7c3-463d-a906-9bddcd4bb234';
+function formHead(){return document.body.dataset.page==='rfq'
+  ? t('طلب عرض سعر — TRADEXA','Request for quote — TRADEXA')
+  : t('رسالة من موقع TRADEXA','Message from the TRADEXA site')}
+function fieldRows(f){
+  return [...f.querySelectorAll('input,select,textarea')]
+    .filter(el=>el.type!=='hidden'&&el.type!=='checkbox'&&el.name!=='botcheck')
+    .map(el=>{
+      const lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;
+      const label=(lab?lab.textContent:el.name||el.id||'').trim().replace(/\s+/g,' ');
+      let v=el.tagName==='SELECT'?(el.selectedOptions[0]?el.selectedOptions[0].textContent:''):el.value;
+      v=(v||'').trim();
+      return v?{name:el.name||el.id,label:label,value:v}:null;
+    }).filter(Boolean);
+}
+function waText(f){return formHead()+'\n\n'+fieldRows(f).map(r=>r.label+': '+r.value).join('\n')}
+function waLink(text){return 'https://wa.me/'+WA_NUM+'?text='+encodeURIComponent(text)}
 function bindForms(){
-  const WA='201115413154';
-  $$('form[data-wa]').forEach(f=>{
-    f.addEventListener('submit',e=>{
+  $$('form[data-send]').forEach(f=>{
+    const waBtn=f.querySelector('[data-wa-btn]');
+    if(waBtn)waBtn.addEventListener('click',()=>{
+      if(!f.reportValidity())return;
+      window.open(waLink(waText(f)),'_blank');
+    });
+    f.addEventListener('submit',async e=>{
       e.preventDefault();
-      const rows=[...f.querySelectorAll('input,select,textarea')].map(el=>{
-        const lab=el.id?f.querySelector('label[for="'+el.id+'"]'):null;
-        const name=(lab?lab.textContent:el.id||'').trim().replace(/\s+/g,' ');
-        let v = el.tagName==='SELECT' ? (el.selectedOptions[0]?el.selectedOptions[0].textContent:'') : el.value;
-        v=(v||'').trim();
-        return v?name+': '+v:null;
-      }).filter(Boolean);
-      const head = document.body.dataset.page==='rfq'
-        ? t('طلب عرض سعر — TRADEXA','Request for quote — TRADEXA')
-        : t('رسالة من موقع TRADEXA','Message from the TRADEXA site');
-      const text = head+'\n\n'+rows.join('\n');
-      window.open('https://wa.me/'+WA+'?text='+encodeURIComponent(text),'_blank');
-      const m=f.querySelector('.formmsg');
-      if(m){m.textContent=t('جهّزنا رسالتك وفتحنا واتساب — ابعت هناك وهنرد عليك من مكتب التصدير. لو مفتحش، كلّمنا على 0111 541 3154.',
-                            'We prepared your message and opened WhatsApp. Send it there and the export desk replies. If it did not open, call 0111 541 3154.');
-        m.className='formmsg ok show'}
+      const m=f.querySelector('.formmsg'), btn=f.querySelector('[type=submit]');
+      const hp=f.querySelector('[name=botcheck]');
+      if(hp&&hp.checked)return;
+      const rows=fieldRows(f);
+      const sel=f.querySelector('[name=product]');
+      const prod=sel&&sel.selectedOptions[0]?sel.selectedOptions[0].textContent:'';
+      const comp=f.querySelector('[name=company]');
+      const payload={access_key:W3KEY,from_name:'TRADEXA website',
+        subject:(document.body.dataset.page==='rfq'?'TRADEXA RFQ':'TRADEXA message')+(prod?' — '+prod:'')+(comp&&comp.value?' — '+comp.value:''),
+        page:document.body.dataset.page||''};
+      rows.forEach(r=>payload[r.name]=r.value);
+      const href=waLink(waText(f));
+      if(btn)btn.disabled=true;
+      if(m){m.className='formmsg show';m.textContent=t('بنبعت الطلب…','Sending your request…')}
+      try{
+        const r=await fetch(W3F,{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)});
+        const j=await r.json().catch(()=>({}));
+        if(!r.ok||!j.success)throw new Error(j.message||('HTTP '+r.status));
+        f.reset();
+        if(m){m.className='formmsg ok show';
+          m.innerHTML=t('وصلنا طلبك. مكتب التصدير هيرد عليك في 24 ساعة على الإيميل اللي كتبته.','We got your request. The export desk replies within 24 hours to the email you gave.')+
+          ' <a href="'+href+'" target="_blank" rel="noopener">'+t('عايز تبعتها على واتساب كمان؟','Also send it on WhatsApp?')+'</a>';}
+      }catch(err){
+        if(m){m.className='formmsg err show';
+          m.innerHTML=t('مقدرناش نبعت الطلب من المتصفح. ابعته على واتساب بدل كده:','We could not send it from the browser. Send it on WhatsApp instead:')+
+          ' <a href="'+href+'" target="_blank" rel="noopener">'+t('افتح واتساب','Open WhatsApp')+'</a>';}
+      }finally{if(btn)btn.disabled=false}
     });
   });
 }
@@ -79,6 +113,7 @@ function render(){
   if(page==='product'){
     const id=new URLSearchParams(location.search).get('id')||'p1';
     const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
+    if(p.slug&&!location.search.includes('raw')){location.replace('p/'+p.slug+'.html');return}
     document.title=`${p[L()].name} · TRADEXA`;
     $('#pname').textContent=p[L()].name;
     $('#pcat').textContent=catName(p.cat);
