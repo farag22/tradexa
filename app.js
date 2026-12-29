@@ -103,7 +103,8 @@ function render(){
     $('#pdesc').textContent=p[L()].desc;
     $('#pimg').src=''+p.img;
     $('#pimg').alt=p[L()].name;
-    $('#thumbs').innerHTML=[p.img,s.img,p.img,s.img].map((im,i)=>`<img src="${im}" alt="" ${i===0?'aria-current="true"':''} loading="lazy">`).join('');
+    const _ims=[...new Set([p.img,s.img])];
+    $('#thumbs').innerHTML=_ims.map((im,i)=>`<img src="${im}" alt="" ${i===0?'aria-current="true"':''} loading="lazy">`).join('');
     $('#specs').innerHTML=p.specs.map(r=>`<tr><th>${r.k[L()]}</th><td>${r.v[L()]}</td></tr>`).join('');
     $('#sup').innerHTML=`<div class="supplier-row"><div class="avatar">${s[L()].name.trim().charAt(0)}</div>
       <div style="flex:1"><a href="supplier.html?id=${s.id}" style="font-weight:700">${s[L()].name}</a>
