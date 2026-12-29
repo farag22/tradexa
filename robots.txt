@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://farag22.github.io/tradexa/sitemap.xml
+Sitemap: https://tradexa.us.ci/sitemap.xml
